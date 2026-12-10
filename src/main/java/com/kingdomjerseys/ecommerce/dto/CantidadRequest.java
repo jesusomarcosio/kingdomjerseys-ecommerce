@@ -1,0 +1,11 @@
+package com.kingdomjerseys.ecommerce.dto;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+
+public record CantidadRequest(
+        @Min(value = 1, message = "La cantidad mínima es 1")
+        @Max(value = 10, message = "La cantidad máxima es 10")
+        int cantidad
+) {
+}
