@@ -1,7 +1,7 @@
 <!--/*@thymesVar id="producto" type="com.kingdomjerseys.admin.model.Producto"*/-->
 <!--/*@thymesVar id="categorias" type="java.util.List<java.lang.String>"*/-->
 <!DOCTYPE html>
-<th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main}, 'productos')}">
+<th:block th:replace="~{layout/admin-base :: layout(~{::title}, ~{::main}, 'productos')}">
   <title th:text="${producto.id == null} ? 'Nuevo producto | KingdomJerseys Admin' : 'Editar producto | KingdomJerseys Admin'">Producto | KingdomJerseys Admin</title>
   <main class="contenido">
     <div class="pagina-titulo">

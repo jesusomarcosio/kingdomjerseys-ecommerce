@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KingdomJerseys - Tu carrito</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="imgs/logo-corona.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/extra.css">
+  </head>
+  <body>
+    <div id="cabecera"></div>
+    <main class="cart">
+      <h1>Tu carrito</h1>
+      <a class="link-green" href="novedades.html">Volver a comprar</a>
+      <div class="cart-table" id="tabla"></div>
+      <div class="cart-foot">
+        <div class="cart-sub">
+          <p><strong>Sub-total</strong><span id="subtotal">$ 0</span></p>
+          <small>Los costos de impuestos y envío se calcularán después.</small>
+        </div>
+        <a class="btn btn-primary" id="finalizar" href="datos.html" hidden>Finalizar compra</a>
+      </div>
+    </main>
+    <div id="beneficios"></div>
+    <div id="pie"></div>
+    <script type="module" src="js/carrito.js"></script>
+  </body>
+</html>

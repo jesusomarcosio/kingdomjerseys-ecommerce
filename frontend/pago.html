@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KingdomJerseys - Pago</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="imgs/logo-corona.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/extra.css">
+  </head>
+  <body>
+    <div id="cabecera"></div>
+    <main class="checkout">
+      <section class="checkout-main">
+        <ol class="steps">
+          <li class="done"><a href="carrito.html">Carrito</a></li>
+          <li class="done"><a href="datos.html">Datos</a></li>
+          <li class="current"><a href="pago.html">Pago</a></li>
+        </ol>
+        <div class="review" id="revision"></div>
+        <h2 class="co-sub">Método de pago</h2>
+        <div class="form-errores" id="errores" role="alert" hidden></div>
+        <form id="formulario">
+          <div class="pay-box">
+            <div class="pay-head">
+              <img class="ico" src="imgs/iconos/credit-card-verde.svg" alt="">
+              <span>Tarjeta de crédito</span>
+            </div>
+            <div class="pay-body">
+              <div class="co-icon">
+                <input class="co-input" type="text" inputmode="numeric" name="tarjeta" placeholder="Número de tarjeta (16 dígitos)" aria-label="Número de tarjeta" maxlength="16" required>
+                <img class="ico" src="imgs/iconos/lock-gris.svg" alt="">
+              </div>
+              <input class="co-input" type="text" name="titular" placeholder="Nombre del titular" aria-label="Nombre del titular" maxlength="100" required>
+              <div class="co-row">
+                <input class="co-input" type="text" inputmode="numeric" name="vence" placeholder="Vencimiento (MM/AA)" aria-label="Vencimiento" maxlength="5" required>
+                <div class="co-icon">
+                  <input class="co-input" type="text" inputmode="numeric" name="cvv" placeholder="CVV" aria-label="CVV" maxlength="4" required>
+                  <img class="ico" src="imgs/iconos/info-gris.svg" alt="">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="co-actions">
+            <a class="link-green" href="datos.html">Volver a datos</a>
+            <button class="btn btn-primary" type="submit" id="pagar">Pagar ahora</button>
+          </div>
+        </form>
+      </section>
+      <aside class="summary" id="resumen"></aside>
+    </main>
+    <div id="pie"></div>
+    <script type="module" src="js/pago.js"></script>
+  </body>
+</html>

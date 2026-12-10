@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KingdomJerseys - Novedades</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="imgs/logo-corona.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/extra.css">
+  </head>
+  <body>
+    <div id="cabecera"></div>
+    <main>
+      <div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span><span id="miga">Novedades</span></div>
+      <div class="catalog-head">
+        <div class="eyebrow" id="eyebrow">RECIÉN LLEGADAS</div>
+        <h1 id="titulo">Novedades.</h1>
+        <p>Lo último en llegar a la tienda: clubes, selecciones y piezas.</p>
+      </div>
+      <div class="filter-bar">
+        <div class="tabs" id="tabs">
+          <a href="novedades.html" data-categoria="todas">Todas</a>
+          <a href="novedades.html?categoria=clubes" data-categoria="clubes">Clubes</a>
+          <a href="novedades.html?categoria=selecciones" data-categoria="selecciones">Selecciones</a>
+          <a href="novedades.html?categoria=studio" data-categoria="studio">Kingdom Studio</a>
+        </div>
+        <div class="filter-meta">
+          <span id="cuenta"></span>
+          <select id="orden" aria-label="Ordenar">
+            <option value="recientes">Más recientes</option>
+            <option value="menor">Precio: menor a mayor</option>
+            <option value="mayor">Precio: mayor a menor</option>
+          </select>
+        </div>
+      </div>
+      <div class="catalog">
+        <div class="grid-4 rows" id="productos"></div>
+      </div>
+      <div id="beneficios"></div>
+      <div id="newsletter"></div>
+    </main>
+    <div id="pie"></div>
+    <script type="module" src="js/novedades.js"></script>
+  </body>
+</html>

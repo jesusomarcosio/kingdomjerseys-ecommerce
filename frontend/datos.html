@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KingdomJerseys - Datos de envío</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="imgs/logo-corona.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/extra.css">
+  </head>
+  <body>
+    <div id="cabecera"></div>
+    <main class="checkout">
+      <section class="checkout-main">
+        <ol class="steps">
+          <li class="done"><a href="carrito.html">Carrito</a></li>
+          <li class="current"><a href="datos.html">Datos</a></li>
+          <li><a href="pago.html">Pago</a></li>
+        </ol>
+        <div class="co-title">
+          <h2>Contacto</h2>
+        </div>
+        <div class="form-errores" id="errores" role="alert" hidden></div>
+        <form id="formulario">
+          <input class="co-input" type="email" name="correo" placeholder="Correo de contacto" aria-label="Correo de contacto" maxlength="150" required>
+          <h2 class="co-sub">Dirección de envío</h2>
+          <div class="co-row">
+            <input class="co-input" type="text" name="nombre" placeholder="Nombre" aria-label="Nombre" maxlength="50" required>
+            <input class="co-input" type="text" name="apellido" placeholder="Apellido" aria-label="Apellido" maxlength="50" required>
+          </div>
+          <input class="co-input" type="text" name="direccion" placeholder="Calle y número" aria-label="Calle y número" maxlength="120" required>
+          <input class="co-input" type="text" name="nota" placeholder="Nota de envío (opcional)" aria-label="Nota de envío" maxlength="200">
+          <div class="co-row three">
+            <input class="co-input" type="text" name="ciudad" placeholder="Ciudad" aria-label="Ciudad" maxlength="50" required>
+            <input class="co-input" type="text" inputmode="numeric" name="codigoPostal" placeholder="Código postal" aria-label="Código postal" pattern="\d{5}" maxlength="5" required>
+            <select class="co-input" name="estado" aria-label="Estado" required>
+              <option value="">Estado</option>
+              <option>Sonora</option>
+              <option>Sinaloa</option>
+              <option>Chihuahua</option>
+              <option>Jalisco</option>
+              <option>Ciudad de México</option>
+              <option>Nuevo León</option>
+            </select>
+          </div>
+          <select class="co-input" name="pais" aria-label="País o región"><option>México</option></select>
+          <label class="form-check">
+            <input type="checkbox" name="guardarDireccion">
+            <span>Guardar esta información para próximas compras</span>
+          </label>
+          <div class="co-actions">
+            <a class="link-green" href="carrito.html">Regresar al carrito</a>
+            <button class="btn btn-primary" type="submit">Ir al pago</button>
+          </div>
+        </form>
+      </section>
+      <aside class="summary" id="resumen"></aside>
+    </main>
+    <div id="pie"></div>
+    <script type="module" src="js/datos.js"></script>
+  </body>
+</html>
