@@ -1,6 +1,5 @@
 package com.kingdomjerseys.ecommerce.service;
 
-import com.kingdomjerseys.ecommerce.exception.NegocioException;
 import com.kingdomjerseys.ecommerce.model.Producto;
 import org.springframework.stereotype.Service;
 
@@ -84,18 +83,6 @@ public class ProductoService {
 
         return productos.stream()
                 .filter(producto -> !sinFiltros || producto.isNovedad())
-                .filter(producto -> categoria.equals("todas") || producto.getCategoria().equals(categoria))
-                .filter(producto -> normalizar(producto.getNombre()).contains(buscado))
-                .toList();
-    }
-
-    public List<Producto> catalogo(String categoria, String texto, boolean soloNovedades) {
-        if (!List.of("todas", "clubes", "selecciones", "studio").contains(categoria)) {
-            throw new NegocioException("categoria", "La categoría debe ser clubes, selecciones, studio o todas");
-        }
-        String buscado = normalizar(texto);
-        return productos.stream()
-                .filter(producto -> !soloNovedades || producto.isNovedad())
                 .filter(producto -> categoria.equals("todas") || producto.getCategoria().equals(categoria))
                 .filter(producto -> normalizar(producto.getNombre()).contains(buscado))
                 .toList();

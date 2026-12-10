@@ -3,7 +3,7 @@
   <!--/*@thymesVar id="productos" type="java.util.List<com.kingdomjerseys.ecommerce.model.Producto>"*/-->
   <!--/*@thymesVar id="categoria" type="java.lang.String"*/-->
   <!--/*@thymesVar id="buscar" type="java.lang.String"*/-->
-  <th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main}, 'novedades')}">
+  <th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main, 'novedades')}">
   <title th:text="${buscar != null} ? 'KingdomJerseys - Resultados' : 'KingdomJerseys - Novedades'">KingdomJerseys - Novedades</title>
   <main>
       <div class="breadcrumb"><a href="/">Inicio</a><span>/</span><span th:text="${buscar != null} ? 'Resultados' : 'Novedades'">Novedades</span></div>
