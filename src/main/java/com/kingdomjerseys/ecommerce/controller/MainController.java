@@ -1,10 +1,12 @@
 package com.kingdomjerseys.ecommerce.controller;
 
 import com.kingdomjerseys.ecommerce.model.ItemCarrito;
+import com.kingdomjerseys.ecommerce.model.Producto;
 import com.kingdomjerseys.ecommerce.model.Usuario;
 import com.kingdomjerseys.ecommerce.service.CarritoService;
 import com.kingdomjerseys.ecommerce.service.ProductoService;
 import com.kingdomjerseys.ecommerce.service.UsuarioService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -20,7 +22,7 @@ import java.util.List;
 @Controller
 public class MainController {
 
-    private static final List<String> CATEGORIAS = List.of("todas", "clubes", "selecciones", "retro");
+    private static final List<String> CATEGORIAS = List.of("todas", "clubes", "selecciones", "studio");
 
     private final UsuarioService usuarioService;
     private final ProductoService productoService;
@@ -43,16 +45,42 @@ public class MainController {
     @GetMapping({"/novedades", "/novedades.html"})
     public String novedades(@RequestParam(name = "categoria", defaultValue = "todas") String categoria,
                             @RequestParam(name = "buscar", defaultValue = "") String buscar,
+                            @RequestParam(name = "ver", defaultValue = "") String ver,
                             Model model) {
         if (!CATEGORIAS.contains(categoria)) {
             categoria = "todas"; // una categoría inventada se trata como "todas"
         }
         buscar = buscar.trim();
 
-        model.addAttribute("productos", productoService.filtrar(categoria, buscar));
+        List<Producto> completo = productoService.catalogo(categoria, buscar, false);
+        boolean verTodo = ver.equals("todo");
+        List<Producto> visibles = verTodo ? completo : productoService.filtrar(categoria, buscar);
+
+        model.addAttribute("productos", visibles);
+        model.addAttribute("hayMas", completo.size() > visibles.size());
         model.addAttribute("categoria", categoria);
         model.addAttribute("buscar", buscar.isEmpty() ? null : buscar);
         return "novedades";
+    }
+
+    @GetMapping("/ayuda")
+    public String ayuda() {
+        return "ayuda";
+    }
+
+    @GetMapping("/historia")
+    public String historia() {
+        return "historia";
+    }
+
+    @GetMapping("/cuenta")
+    public String cuenta(HttpSession sesion, Model model) {
+        Usuario usuario = (Usuario) sesion.getAttribute("usuario");
+        if (usuario == null) {
+            return "redirect:/iniciar-sesion";
+        }
+        model.addAttribute("usuario", usuario);
+        return "cuenta";
     }
 
     @GetMapping({"/iniciar-sesion", "/iniciar-sesion.html"})
@@ -78,15 +106,18 @@ public class MainController {
 
     @PostMapping("/autenticacion")
     public String autenticacion(@RequestParam("correo") String correo,
-                                @RequestParam("contrasenia") String contrasenia) {
+                                @RequestParam("contrasenia") String contrasenia,
+                                HttpSession sesion) {
         if (usuarioService.autenticar(correo, contrasenia)) {
+            sesion.setAttribute("usuario", usuarioService.obtener(correo));
             return "redirect:/index";
         }
-        return "redirect:/error.html";
+        return "redirect:/iniciar-sesion?error";
     }
 
     @GetMapping("/cerrar-sesion")
-    public String cerrarSesion() {
+    public String cerrarSesion(HttpSession sesion) {
+        sesion.invalidate();
         return "redirect:/iniciar-sesion?logout";
     }
 

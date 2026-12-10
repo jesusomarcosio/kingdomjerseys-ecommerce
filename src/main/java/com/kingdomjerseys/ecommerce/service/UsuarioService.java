@@ -28,6 +28,10 @@ public class UsuarioService {
     }
 
 
+    public Usuario obtener(String correo) {
+        return usuarios.get(correo);
+    }
+
     public boolean autenticar(String correo, String contrasenia) {
         Usuario usuario = usuarios.get(correo);
         return usuario != null && usuario.getContrasenia().equals(contrasenia);

@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main}, null)}">
-    <title>KingdomJerseys - Iniciar sesion</title>
+    <title>KingdomJerseys - Iniciar sesión</title>
     <main>
         <div class="auth-wrap">
             <div class="auth-panel">
                 <div class="eyebrow">TU CUENTA</div>
                 <h1>Bienvenido de vuelta.</h1>
                 <p>Entra para ver tus pedidos y guardar tus camisetas favoritas.</p>
+                <p class="form-error-msg" th:if="${param.error}">Correo o contraseña incorrectos.</p>
+                <p class="form-ok-msg" th:if="${param.logout}">Cerraste sesión correctamente.</p>
                 <form action="/autenticacion" method="post">
                     <div class="form-group">
                         <label for="correo">Correo</label>
@@ -16,9 +18,9 @@
                         <label for="contrasenia">Contraseña</label>
                         <input type="password" id="contrasenia" name="contrasenia" placeholder="••••••••" required>
                     </div>
-                    <button class="btn btn-primary btn-full" type="submit">Iniciar sesion</button>
+                    <button class="btn btn-primary btn-full" type="submit">Iniciar sesión</button>
                 </form>
-                <p class="auth-foot">¿No tienes cuenta? <a href="/registro">Registrate</a></p>
+                <p class="auth-foot">¿No tienes cuenta? <a href="/registro">Regístrate</a></p>
             </div>
         </div>
     </main>

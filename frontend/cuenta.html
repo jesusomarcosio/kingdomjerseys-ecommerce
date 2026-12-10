@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KingdomJerseys - Mi cuenta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="imgs/logo-corona.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/extra.css">
+  </head>
+  <body>
+    <div id="cabecera"></div>
+    <main>
+      <div class="breadcrumb"><a href="index.html">Inicio</a><span>/</span><span>Mi cuenta</span></div>
+      <div class="info-page">
+        <div class="eyebrow">TU CUENTA</div>
+        <h1 id="saludo">Mi cuenta.</h1>
+        <p class="info-lead">Revisa tus datos y la dirección que usamos para tus envíos.</p>
+        <dl class="cuenta-datos">
+          <div><dt>Nombre</dt><dd id="nombre"></dd></div>
+          <div><dt>Correo</dt><dd id="correo"></dd></div>
+        </dl>
+        <section>
+          <h2>Dirección de envío</h2>
+          <div class="form-errores" id="errores" role="alert" hidden></div>
+          <form id="formulario">
+            <input class="co-input" type="text" name="direccion" placeholder="Calle y número" aria-label="Calle y número" maxlength="200" required>
+            <div class="co-row three">
+              <input class="co-input" type="text" name="ciudad" placeholder="Ciudad" aria-label="Ciudad" maxlength="100" required>
+              <input class="co-input" type="text" inputmode="numeric" name="codigoPostal" placeholder="Código postal" aria-label="Código postal" pattern="\d{5}" maxlength="5" required>
+              <select class="co-input" name="estado" aria-label="Estado" required>
+                <option value="">Estado</option>
+                <option>Sonora</option>
+                <option>Sinaloa</option>
+                <option>Chihuahua</option>
+                <option>Jalisco</option>
+                <option>Ciudad de México</option>
+                <option>Nuevo León</option>
+              </select>
+            </div>
+            <select class="co-input" name="pais" aria-label="País o región"><option>México</option></select>
+            <div class="cuenta-acciones">
+              <button class="btn btn-primary" type="submit">Guardar dirección</button>
+            </div>
+          </form>
+        </section>
+        <section>
+          <h2>Mis compras</h2>
+          <div class="cuenta-acciones">
+            <a class="btn btn-outline" href="pedidos.html">Ver mis pedidos</a>
+            <a class="btn btn-outline" href="carrito.html">Ver carrito</a>
+            <button class="btn btn-outline" type="button" id="salir">Cerrar sesión</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div id="pie"></div>
+    <script type="module" src="js/cuenta.js"></script>
+  </body>
+</html>

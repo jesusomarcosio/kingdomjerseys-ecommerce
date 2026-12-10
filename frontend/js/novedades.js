@@ -14,7 +14,11 @@ const miga = document.getElementById('miga');
 
 const CATEGORIAS_VALIDAS = ['clubes', 'selecciones', 'studio'];
 const estado = { categoria: 'todas', buscar: '' };
+
+const POR_PAGINA = 8;
+const mas = document.getElementById('mas');
 let productos = [];
+let visibles = POR_PAGINA;
 
 function leerUrl() {
   const consulta = params();
@@ -47,7 +51,9 @@ function marcarEncabezado() {
 }
 
 function pintar() {
-  const copia = [...productos];
+
+  const copia = [...productos].sort((a, b) => Number(b.novedad) - Number(a.novedad));
+
   if (orden.value === 'menor') copia.sort((a, b) => a.precio - b.precio);
   if (orden.value === 'mayor') copia.sort((a, b) => b.precio - a.precio);
 
@@ -55,17 +61,22 @@ function pintar() {
   if (copia.length === 0) {
     lista.innerHTML = '<p class="sin-resultados">No encontramos camisetas con ese filtro. Prueba con otra categoría o busca por el nombre de tu equipo.</p>';
   } else {
-    lista.innerHTML = copia.map((p) => tarjetaProducto(p, favoritos)).join('');
+
+    lista.innerHTML = copia.slice(0, visibles).map((p) => tarjetaProducto(p, favoritos)).join('');
   }
-  cuenta.textContent = `${copia.length} ${copia.length === 1 ? 'producto' : 'productos'}`;
+  mas.hidden = copia.length <= visibles;
+  cuenta.textContent = `${Math.min(visibles, copia.length)} de ${copia.length} ${copia.length === 1 ? 'producto' : 'productos'}`;
+
 }
 
 async function cargar() {
   marcarEncabezado();
   const consulta = new URLSearchParams({ categoria: estado.categoria });
   if (estado.buscar) consulta.set('buscar', estado.buscar);
-  if (estado.categoria === 'todas' && !estado.buscar) consulta.set('novedades', 'true');
 
+
+  visibles = POR_PAGINA;
+  mas.hidden = true;
   lista.innerHTML = '<p class="sin-resultados">Cargando productos...</p>';
   try {
     productos = await api.get(`/productos?${consulta}`);
@@ -86,7 +97,16 @@ tabs.addEventListener('click', (evento) => {
   cargar();
 });
 
-orden.addEventListener('change', pintar);
+
+orden.addEventListener('change', () => {
+  visibles = POR_PAGINA;
+  pintar();
+});
+
+document.getElementById('cargar-mas').addEventListener('click', () => {
+  visibles += POR_PAGINA;
+  pintar();
+});
 
 window.addEventListener('popstate', () => {
   leerUrl();

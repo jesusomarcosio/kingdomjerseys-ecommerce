@@ -2093,3 +2093,29 @@ footer {
   gap: 12px;
   justify-content: center;
 }
+
+.info-page { margin: 0 auto; max-width: 780px; padding: 32px 24px 96px; }
+.info-page h1 { font-family: var(--font-display); font-size: 52px; font-weight: 700; line-height: 1; margin: 8px 0 12px; text-transform: uppercase; }
+.info-page h2 { font-family: var(--font-display); font-size: 28px; font-weight: 700; margin: 0 0 10px; text-transform: uppercase; }
+.info-lead { color: var(--muted); font-size: 16px; margin-bottom: 24px; }
+.info-page section { border-top: 1px solid var(--line); padding: 28px 0; scroll-margin-top: 90px; }
+.info-page p { font-size: 15px; line-height: 1.6; margin-bottom: 12px; }
+.info-page a:not(.btn) { color: var(--green); text-decoration: underline; }
+.info-index { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.info-index a { border: 1px solid var(--line); border-radius: 999px; color: var(--ink) !important; font-size: 13px; padding: 6px 14px; text-decoration: none !important; }
+.info-index a:hover { background: var(--ink); color: #fff !important; }
+.info-tabla { margin-bottom: 12px; overflow-x: auto; }
+.info-tabla table { border-collapse: collapse; width: 100%; }
+.info-tabla th, .info-tabla td { border-bottom: 1px solid var(--line); font-size: 14px; padding: 10px 12px; text-align: left; }
+.info-page details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.info-page summary { cursor: pointer; font-weight: 600; }
+.info-page details p { color: var(--muted); margin: 8px 0 0; }
+.cuenta-datos { display: grid; gap: 16px; margin: 24px 0; }
+.cuenta-datos dt { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.cuenta-datos dd { font-size: 17px; font-weight: 600; margin: 4px 0 0; }
+.cuenta-acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.form-error-msg { background: var(--error-bg); border-radius: var(--radius); color: var(--error); font-size: 14px; margin-bottom: 16px; padding: 12px 16px; }
+.form-ok-msg { background: var(--success-bg); border-radius: var(--radius); color: var(--success-text); font-size: 14px; margin-bottom: 16px; padding: 12px 16px; }
+@media (max-width: 640px) { .info-page h1 { font-size: 38px; } }
+.wish.activo { background: var(--green); }
+.wish.activo .ico { filter: brightness(0) invert(1); }

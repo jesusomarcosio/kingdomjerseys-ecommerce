@@ -40,15 +40,20 @@
           <li><a th:href="@{/novedades}" th:classappend="${seccion == 'novedades'} ? 'active'">Novedades</a></li>
           <li><a th:href="@{/novedades(categoria='clubes')}">Clubes</a></li>
           <li><a th:href="@{/novedades(categoria='selecciones')}">Selecciones</a></li>
-          <li><a th:href="@{/novedades(categoria='retro')}">Retro</a></li>
-          <li class="only-mobile"><a th:href="@{/iniciar-sesion}">Iniciar sesión</a></li>
+
+          <li><a th:href="@{/novedades(categoria='studio')}">Studio</a></li>
+          <li class="only-mobile" th:if="${session.usuario == null}"><a th:href="@{/iniciar-sesion}">Iniciar sesión</a></li>
+          <li class="only-mobile" th:if="${session.usuario != null}"><a th:href="@{/cuenta}">Mi cuenta</a></li>
+
         </ul>
         <div class="nav-tools">
           <form class="nav-search" th:action="@{/novedades}" method="get" role="search">
             <img class="ico" th:src="@{/imgs/iconos/search-ink.svg}" alt="">
             <input type="text" name="buscar" th:value="${buscar}" placeholder="Busca tu equipo o camiseta" autocomplete="off">
           </form>
-          <a class="nav-icon nav-user" th:href="@{/iniciar-sesion}" aria-label="Cuenta">
+
+          <a class="nav-icon nav-user" th:href="${session.usuario != null} ? @{/cuenta} : @{/iniciar-sesion}" aria-label="Cuenta">
+
             <img class="ico" th:src="@{/imgs/iconos/user-round-ink.svg}" alt="">
           </a>
           <a class="nav-icon" th:href="@{/carrito}" aria-label="Carrito">
@@ -75,10 +80,10 @@
             Tienda independiente de camisetas y diseños inspirados en la cultura del fútbol. Sin afiliación oficial con clubes o selecciones.
           </p>
           <div class="footer-social">
-            <a href="#" aria-label="Instagram">
+
+            <a href="https://www.instagram.com/kingdomjerseys.mx/" target="_blank" rel="noopener" aria-label="Instagram">
               <img class="ico" th:src="@{/imgs/iconos/instagram-hueso.svg}" alt="">
             </a>
-            <a href="#" aria-label="TikTok"><img class="ico" th:src="@{/imgs/iconos/send-hueso.svg}" alt=""></a>
           </div>
         </div>
 
@@ -88,28 +93,32 @@
             <li><a th:href="@{/novedades}">Novedades</a></li>
             <li><a th:href="@{/novedades(categoria='clubes')}">Camisetas de clubes</a></li>
             <li><a th:href="@{/novedades(categoria='selecciones')}">Selecciones</a></li>
-            <li><a th:href="@{/novedades(categoria='retro')}">Colección retro</a></li>
-            <li><a th:href="@{/novedades}">Kingdom Studio</a></li>
+
+            <li><a th:href="@{/novedades(categoria='studio')}">Kingdom Studio</a></li>
+
           </ul>
         </div>
 
         <div class="footer-col">
           <h5>TE AYUDAMOS</h5>
           <ul>
-            <li><a href="#">Envíos y entregas</a></li>
-            <li><a href="#">Cambios y devoluciones</a></li>
-            <li><a href="#">Guía de tallas</a></li>
-            <li><a href="#">Preguntas frecuentes</a></li>
-            <li><a href="#">Contacto</a></li>
+
+            <li><a th:href="@{/ayuda#envios}" href="/ayuda#envios">Envíos y entregas</a></li>
+            <li><a th:href="@{/ayuda#cambios}" href="/ayuda#cambios">Cambios y devoluciones</a></li>
+            <li><a th:href="@{/ayuda#tallas}" href="/ayuda#tallas">Guía de tallas</a></li>
+            <li><a th:href="@{/ayuda#faq}" href="/ayuda#faq">Preguntas frecuentes</a></li>
+            <li><a th:href="@{/ayuda#contacto}" href="/ayuda#contacto">Contacto</a></li>
+
           </ul>
         </div>
 
         <div class="footer-col">
           <h5>KINGDOMJERSEYS</h5>
           <ul>
-            <li><a href="#">Nuestra historia</a></li>
-            <li><a href="#">Instagram</a></li>
-            <li><a href="#">TikTok</a></li>
+
+            <li><a th:href="@{/historia}">Nuestra historia</a></li>
+            <li><a href="https://www.instagram.com/kingdomjerseys.mx/" target="_blank" rel="noopener">Instagram</a></li>
+
           </ul>
         </div>
       </div>
@@ -117,9 +126,11 @@
       <div class="footer-bottom">
         <span>© 2026 kingdomjerseys. Todos los precios incluyen IVA.</span>
         <nav>
-          <a href="#">Privacidad</a>
-          <a href="#">Cookies</a>
-          <a href="#">Condiciones de compra</a>
+
+          <a th:href="@{/ayuda#privacidad}" href="/ayuda#privacidad">Privacidad</a>
+          <a th:href="@{/ayuda#cookies}" href="/ayuda#cookies">Cookies</a>
+          <a th:href="@{/ayuda#condiciones}" href="/ayuda#condiciones">Condiciones de compra</a>
+
         </nav>
         <span>México / MX $</span>
       </div>

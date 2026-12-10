@@ -6,7 +6,9 @@ function cabecera(seccion) {
   const sesion = obtenerSesion();
   const activo = (nombre) => (seccion === nombre ? ' class="active"' : '');
   const accesos = sesion
-    ? `<li><a href="#" data-salir>Cerrar sesión</a></li>`
+
+    ? `<li class="only-mobile"><a href="cuenta.html">Mi cuenta</a></li><li><a href="#" data-salir>Cerrar sesión</a></li>`
+
     : `<li class="only-mobile"><a href="iniciar-sesion.html">Iniciar sesión</a></li>`;
   return `
     <div class="marquee" aria-label="Avisos de la tienda">
@@ -44,7 +46,9 @@ function cabecera(seccion) {
             <img class="ico" src="imgs/iconos/search-ink.svg" alt="">
             <input type="text" name="buscar" placeholder="Busca tu equipo o camiseta" autocomplete="off">
           </form>
-          <a class="nav-icon nav-user" href="${sesion ? 'pedidos.html' : 'iniciar-sesion.html'}" aria-label="Cuenta">
+
+          <a class="nav-icon nav-user" href="${sesion ? 'cuenta.html' : 'iniciar-sesion.html'}" aria-label="Cuenta">
+
             <img class="ico" src="imgs/iconos/user-round-ink.svg" alt="">
           </a>
           <a class="nav-icon" href="carrito.html" aria-label="Carrito">
@@ -73,7 +77,7 @@ function pie() {
             <a href="https://www.instagram.com/kingdomjerseys.mx/" target="_blank" rel="noopener" aria-label="Instagram">
               <img class="ico" src="imgs/iconos/instagram-hueso.svg" alt="">
             </a>
-            <a href="#" aria-label="TikTok"><img class="ico" src="imgs/iconos/send-hueso.svg" alt=""></a>
+
           </div>
         </div>
         <div class="footer-col">
@@ -88,28 +92,31 @@ function pie() {
         <div class="footer-col">
           <h5>TE AYUDAMOS</h5>
           <ul>
-            <li><a href="#">Envíos y entregas</a></li>
-            <li><a href="#">Cambios y devoluciones</a></li>
-            <li><a href="#">Guía de tallas</a></li>
-            <li><a href="#">Preguntas frecuentes</a></li>
-            <li><a href="#">Contacto</a></li>
+
+            <li><a href="ayuda.html#envios">Envíos y entregas</a></li>
+            <li><a href="ayuda.html#cambios">Cambios y devoluciones</a></li>
+            <li><a href="ayuda.html#tallas">Guía de tallas</a></li>
+            <li><a href="ayuda.html#faq">Preguntas frecuentes</a></li>
+            <li><a href="ayuda.html#contacto">Contacto</a></li>
+
           </ul>
         </div>
         <div class="footer-col">
           <h5>KINGDOMJERSEYS</h5>
           <ul>
-            <li><a href="#">Nuestra historia</a></li>
+
+            <li><a href="historia.html">Nuestra historia</a></li>
             <li><a href="https://www.instagram.com/kingdomjerseys.mx/" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="#">TikTok</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 kingdomjerseys. Todos los precios incluyen IVA.</span>
         <nav>
-          <a href="#">Privacidad</a>
-          <a href="#">Cookies</a>
-          <a href="#">Condiciones de compra</a>
+
+          <a href="ayuda.html#privacidad">Privacidad</a>
+          <a href="ayuda.html#cookies">Cookies</a>
+          <a href="ayuda.html#condiciones">Condiciones de compra</a>
         </nav>
         <span>México / MX $</span>
       </div>

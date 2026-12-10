@@ -18,20 +18,20 @@
           <a href="/novedades" th:href="@{/novedades(buscar=${buscar})}" th:classappend="${categoria == 'todas'} ? 'active'">Todas</a>
           <a href="/novedades?categoria=clubes" th:href="@{/novedades(categoria='clubes',buscar=${buscar})}" th:classappend="${categoria == 'clubes'} ? 'active'">Clubes</a>
           <a href="/novedades?categoria=selecciones" th:href="@{/novedades(categoria='selecciones',buscar=${buscar})}" th:classappend="${categoria == 'selecciones'} ? 'active'">Selecciones</a>
-          <a href="/novedades?categoria=retro" th:href="@{/novedades(categoria='retro',buscar=${buscar})}" th:classappend="${categoria == 'retro'} ? 'active'">Retro</a>
+          <a href="/novedades?categoria=studio" th:href="@{/novedades(categoria='studio',buscar=${buscar})}" th:classappend="${categoria == 'studio'} ? 'active'">Kingdom Studio</a>
         </div>
         <div class="filter-meta">
           <span th:text="${#lists.size(productos) + (#lists.size(productos) == 1 ? ' producto' : ' productos')}">8 productos</span>
-          <select aria-label="Ordenar">
-            <option>Más recientes</option>
-            <option>Precio: menor a mayor</option>
-            <option>Precio: mayor a menor</option>
+          <select id="orden" aria-label="Ordenar">
+            <option value="recientes">Más recientes</option>
+            <option value="menor">Precio: menor a mayor</option>
+            <option value="mayor">Precio: mayor a menor</option>
           </select>
         </div>
       </div>
 
       <div class="catalog">
-        <div class="grid-4 rows">
+        <div class="grid-4 rows" id="lista-productos">
           <article class="card" th:each="producto : ${productos}">
             <div class="card-photo">
               <a href="/producto/madrid-visitante" th:href="@{/producto/{id}(id=${producto.id})}"><img src="/imgs/madrid-visitante.jpg" th:src="@{/imgs/{f}(f=${producto.imagen})}" th:alt="${producto.nombre}" alt="Real Madrid · Visitante"></a>
@@ -46,11 +46,12 @@
           </article>
           <p class="sin-resultados" th:if="${#lists.isEmpty(productos)}">No encontramos camisetas con ese filtro. Prueba con otra categoría o busca por el nombre de tu equipo.</p>
         </div>
-        <div class="load-more"><a class="btn btn-outline" href="#">Cargar más productos</a></div>
+        <div class="load-more" th:if="${hayMas}"><a class="btn btn-outline" th:href="@{/novedades(categoria=${categoria},buscar=${buscar},ver='todo')}" href="/novedades?ver=todo">Cargar más productos</a></div>
       </div>
 
       <th:block th:replace="~{fragments/beneficios :: beneficios}"></th:block>
 
       <th:block th:replace="~{fragments/newsletter :: newsletter}"></th:block>
+<script th:src="@{/js/novedades.js}" src="/js/novedades.js"></script>
 </main>
 </th:block>

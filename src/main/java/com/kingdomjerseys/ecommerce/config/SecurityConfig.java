@@ -58,7 +58,7 @@ public class SecurityConfig {
                         .requestMatchers("/novedades", "/novedades.html").permitAll()
                         .requestMatchers("/iniciar-sesion", "/iniciar-sesion.html", "/registro", "/registro.html").permitAll()
                         .requestMatchers("/crear-cuenta", "/autenticacion", "/cerrar-sesion").permitAll()
-                        .requestMatchers("/error", "/error.html").permitAll()
+                        .requestMatchers("/error", "/error.html", "/ayuda", "/historia", "/cuenta").permitAll()
                         .requestMatchers("/static/**", "/css/**", "/js/**", "/imgs/**", "/images/**").permitAll()
                         .requestMatchers("/producto", "/producto/**", "/carrito", "/carrito/**", "/datos", "/envio", "/pago", "/pago-confirmado").permitAll()
                         .anyRequest().authenticated()

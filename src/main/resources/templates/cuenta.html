@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<th:block th:replace="~{layout/base :: layout(~{::title}, ~{::main}, null)}">
+  <title>KingdomJerseys - Mi cuenta</title>
+  <main>
+      <div class="breadcrumb"><a href="/">Inicio</a><span>/</span><span>Mi cuenta</span></div>
+      <div class="info-page">
+        <div class="eyebrow">TU CUENTA</div>
+        <h1 th:text="'Hola, ' + ${usuario.nombre} + '.'">Hola.</h1>
+        <p class="info-lead">Estos son los datos de tu cuenta.</p>
+        <dl class="cuenta-datos">
+          <div><dt>Nombre</dt><dd th:text="${usuario.nombre}">Nombre</dd></div>
+          <div><dt>Correo</dt><dd th:text="${usuario.correo}">correo@ejemplo.com</dd></div>
+        </dl>
+        <div class="cuenta-acciones">
+          <a class="btn btn-primary" th:href="@{/novedades}" href="/novedades">Seguir comprando</a>
+          <a class="btn btn-outline" th:href="@{/carrito}" href="/carrito">Ver carrito</a>
+          <a class="btn btn-outline" th:href="@{/cerrar-sesion}" href="/cerrar-sesion">Cerrar sesión</a>
+        </div>
+      </div>
+  </main>
+</th:block>
